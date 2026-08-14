@@ -8,7 +8,7 @@
         /* Estilos Generales y Animaciones */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
         body {
-            background: url('img/Gemini_Generated_Image_fyyhcefyyhcefyyh.png') center top / contain no-repeat;
+            background: url('img/Gemini_Generated_Image_fyyhcefyyhcefyyh.png') center top / cover no-repeat;
             background-color: #f7f4ef;
             color: #1f1f1f;
             overflow-x: hidden;
@@ -32,11 +32,13 @@
         .logo-container { display: flex; align-items: center; }
         
         .logo-img {
-            height: 105px;
+            max-height: 105px;
+            height: auto;
             width: auto;
             object-fit: contain;
             filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
             transition: transform 0.3s ease;
+            max-width: 100%;
         }
 
         .logo-img:hover {
@@ -71,6 +73,30 @@
         .btn-volver { background-color: #6c757d; margin-bottom: 20px; }
         
         h2 { color: #b33928; margin-bottom: 1rem; }
+
+        /* Ajustes responsive para móviles */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 0.6rem 1rem;
+            }
+            .logo-img {
+                max-height: 70px;
+                margin-bottom: 8px;
+            }
+            nav {
+                width: 100%;
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            nav a { margin-left: 0; margin-right: 10px; font-size: 0.95rem; }
+            .section { padding: 1rem; }
+            #inicio h1 { font-size: 1.8rem !important; }
+            .producto-card img { height: 140px; }
+            .form-container { padding: 1rem; max-width: 100%; }
+        }
     </style>
 </head>
 <body>
